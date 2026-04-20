@@ -16,6 +16,7 @@ from emergentintegrations.payments.stripe.checkout import (
     CheckoutStatusResponse,
     CheckoutSessionRequest,
 )
+import stripe as stripe_sdk
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -190,23 +191,38 @@ async def get_checkout_status(session_id: str, request: Request):
             "currency": tx.get("currency", "pln"),
         }
 
-    host_url = str(request.base_url)
-    webhook_url = f"{host_url}api/webhook/stripe"
-    stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
+    # Use Stripe SDK directly to avoid emergentintegrations' strict Pydantic
+    # validation of metadata (StripeObject vs dict).
+    stripe_sdk.api_key = STRIPE_API_KEY
+    try:
+        session = stripe_sdk.checkout.Session.retrieve(session_id)
+    except Exception as e:
+        logger.error(f"Stripe status retrieve failed: {e}")
+        # Fallback to DB-cached state so success page is resilient
+        return {
+            "session_id": session_id,
+            "payment_status": tx.get("payment_status", "pending"),
+            "status": tx.get("status", "initiated"),
+            "amount_total": int(tx.get("amount", 0) * 100),
+            "currency": tx.get("currency", "pln"),
+        }
 
-    status: CheckoutStatusResponse = await stripe_checkout.get_checkout_status(session_id)
+    payment_status = getattr(session, "payment_status", None) or "pending"
+    status_str = getattr(session, "status", None) or "initiated"
+    amount_total = getattr(session, "amount_total", None) or int(tx.get("amount", 0) * 100)
+    currency = getattr(session, "currency", None) or tx.get("currency", "pln")
 
     await db.payment_transactions.update_one(
         {"session_id": session_id},
-        {"$set": {"status": status.status, "payment_status": status.payment_status}},
+        {"$set": {"status": status_str, "payment_status": payment_status}},
     )
 
     return {
         "session_id": session_id,
-        "payment_status": status.payment_status,
-        "status": status.status,
-        "amount_total": status.amount_total,
-        "currency": status.currency,
+        "payment_status": payment_status,
+        "status": status_str,
+        "amount_total": amount_total,
+        "currency": currency,
     }
 
 

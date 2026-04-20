@@ -50,6 +50,7 @@ export const AddReviewDialog = ({ onReviewAdded }) => {
       <DialogContent className="rounded-3xl sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl font-black">Dodaj swoją opinię</DialogTitle>
+          <DialogDescription>Podziel się swoimi wrażeniami z zakupu Psiej Piłki.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 mt-2">
           <div>
