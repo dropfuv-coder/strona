@@ -1,0 +1,54 @@
+{
+  "summary": "Tested Psia Piłka e-commerce app (backend + frontend). 7/8 backend tests pass; all frontend flows (load, cart, qty, add-to-cart, Stripe checkout redirect trigger, add review, gallery switch, Final CTA, mobile responsive) work end-to-end. ONE backend bug: GET /api/checkout/status/{session_id} returns 500 due to emergentintegrations Pydantic validation error parsing Stripe metadata (StripeObject vs dict). This breaks the post-payment Success page flow.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "GET /api/checkout/status/{session_id}",
+        "issue": "Returns 500 Internal Server Error. emergentintegrations CheckoutStatusResponse fails: '1 validation error for CheckoutStatusResponse - metadata: Input should be a valid dictionary [type=dict_type, input_value=<StripeObject ...>]'. This will break the /success page polling and any post-payment confirmation UI.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Post-payment status check (Success page)",
+        "issue": "Frontend Success.js will receive 500 from /api/checkout/status/{session_id} once user returns from Stripe. Not directly observable without completing a real payment, but the broken backend endpoint guarantees failure.",
+        "affected_selectors": []
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "Dialogs (AddReviewDialog, possibly Sheet)",
+        "issues": ["Radix DialogContent missing Description/aria-describedby (a11y warning, not blocking)"]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix GET /api/checkout/status/{session_id}: wrap stripe_checkout.get_checkout_status() to handle the metadata-as-StripeObject case. Workarounds: (a) catch the CheckoutError and fall back to returning the cached payment_transaction values from MongoDB (paired with webhook updates), (b) call Stripe SDK directly (stripe.checkout.Session.retrieve) and convert metadata via dict(), or (c) update emergentintegrations if a fix exists.",
+    "Add aria-describedby/Description to Radix DialogContent components to silence a11y warnings."
+  ],
+  "critical_code_review_comments": [
+    "server.py: get_checkout_status uses request.base_url to build webhook_url — for the status call this is unnecessary and may produce inconsistent URLs vs the original session creation. Consider extracting webhook url from env or the initial session.",
+    "server.py: relies on the failing Stripe library call even when payment_transaction already exists in DB; consider returning DB-cached status when Stripe lookup fails so the success page is resilient.",
+    "CartDrawer.js: subtotal/price fallback hardcodes 149.99 in two places; centralize via product context or constant.",
+    "Reviews POST returns 200 on success (FastAPI default) — consider 201 Created for proper REST semantics."
+  ],
+  "updated_files": [
+    "/app/backend/tests/__init__.py",
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "87.5% (7/8)", "frontend": "100% (all critical flows working)"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "Created TEST_ prefixed reviews via POST /api/reviews during testing (will appear in /api/reviews list).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live in /app/backend/tests/backend_test.py. The only failing test is TestCheckout::test_checkout_status which exposes a real bug in the /api/checkout/status endpoint (Pydantic metadata validation in emergentintegrations). Frontend was fully exercised including cart drawer, qty controls, add-to-cart subtotal (299,98 zł for qty=2 ✅), Stripe checkout POST returning 200, AddReview dialog submission, gallery thumb switching, Final CTA, and mobile viewport. The Playwright 'Stripe URL captured: None' result was a race condition (page navigates away before response.json resolves) — backend pytest verifies URL starts with https://checkout.stripe.com.",
+  "rca of the issue": "RCA for /api/checkout/status 500: emergentintegrations.payments.stripe.checkout.get_checkout_status() retrieves a Stripe Session and parses it into Pydantic model CheckoutStatusResponse. The 'metadata' field is typed as Dict[str,str] but Stripe SDK returns a StripeObject (subclass of dict but not a plain dict). Pydantic v2 strict dict_type validator rejects it. Reproduction: POST /api/checkout/session, then GET /api/checkout/status/{session_id} → 500. Mitigation: in server.py, catch CheckoutError, and fall back to returning the persisted payment_transaction (status updated by webhook). Better long-term fix: cast metadata to dict before validation or upgrade emergentintegrations."
+}
