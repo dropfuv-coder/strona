@@ -1,0 +1,177 @@
+{
+  "theme": "light",
+  "archetype": "6 - Vibrant Play",
+  "colors": {
+    "background": {
+      "primary": "bg-white",
+      "secondary": "bg-slate-50",
+      "hex_primary": "#FFFFFF",
+      "hex_secondary": "#F8FAFC"
+    },
+    "text": {
+      "primary": "text-slate-900",
+      "secondary": "text-slate-500",
+      "accent": "text-blue-600"
+    },
+    "brand": {
+      "primary": "bg-blue-600",
+      "primary_hover": "hover:bg-blue-700",
+      "primary_text": "text-white",
+      "hex_primary": "#2563EB"
+    },
+    "accent": {
+      "primary": "bg-orange-500",
+      "primary_hover": "hover:bg-orange-600",
+      "primary_text": "text-white",
+      "hex_accent": "#F97316"
+    },
+    "status": {
+      "success": "bg-emerald-500",
+      "warning": "bg-amber-400",
+      "error": "bg-red-500"
+    }
+  },
+  "typography": {
+    "heading_font": "Nunito",
+    "body_font": "DM Sans",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900",
+      "h2": "text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900",
+      "h3": "text-xl sm:text-2xl font-bold text-slate-900",
+      "body": "text-base leading-relaxed text-slate-600",
+      "small": "text-sm font-medium tracking-wide uppercase text-slate-500"
+    }
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "py-20 sm:py-32",
+      "item_gap": "gap-8 sm:gap-12",
+      "padding": "p-6 sm:p-8"
+    },
+    "border_radius": "rounded-2xl sm:rounded-3xl",
+    "shadows": {
+      "soft": "shadow-sm shadow-slate-200/50",
+      "medium": "shadow-lg shadow-slate-200/50",
+      "glow": "shadow-[0_0_30px_-5px_rgba(249,115,22,0.3)]"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl",
+    "fade_in": "animate-in fade-in slide-in-from-bottom-8 duration-700"
+  },
+  "components": {
+    "navbar": {
+      "style": "sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100",
+      "elements": [
+        "Logo (Dog + Ball icon left)",
+        "Brand Name 'Psia Piłka' center",
+        "Cart icon (trigger Slide Cart) right"
+      ]
+    },
+    "hero_product": {
+      "layout": "grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start pt-12",
+      "left_col": "Sticky image gallery (top-24) with 1 large featured image and smaller thumbnails below",
+      "right_col": "Product details: Title, Stars (4.9/5), Price (149,99 zł + crossed old price), Marquee benefits, Quantity +/-, Add to Cart button, Trust badges (bezpieczna płatność/szybka dostawa/łatwy zwrot)"
+    },
+    "marquee": {
+      "style": "bg-blue-50 text-blue-600 py-3 rounded-xl overflow-hidden text-sm font-bold flex whitespace-nowrap mb-8",
+      "content": "Więcej ruchu dla psa • Koniec nudy • Inteligentna zabawka • Trwały materiał • Bezpieczna i trwała • Ładowanie USB"
+    },
+    "buttons": {
+      "primary_cta": "w-full py-5 text-xl font-bold rounded-2xl bg-orange-500 hover:bg-orange-600 text-white transition-all shadow-lg shadow-orange-500/30 hover:scale-[1.02]",
+      "secondary_cta": "bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold rounded-2xl"
+    },
+    "quantity_selector": {
+      "style": "flex items-center justify-between border-2 border-slate-100 rounded-2xl p-2 bg-slate-50 w-32"
+    },
+    "slide_cart": {
+      "shadcn_component": "Sheet",
+      "style": "w-full sm:max-w-md bg-white",
+      "content": "Cart items list, Subtotal, Stripe Checkout button"
+    },
+    "feature_grid": {
+      "layout": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6",
+      "card_style": "p-8 rounded-3xl bg-white border border-slate-100 shadow-sm text-center flex flex-col items-center hover:shadow-md transition-shadow",
+      "icons": ["Więcej ruchu dla psa", "Koniec nudy", "Inteligentna zabawka", "Trwały materiał"]
+    },
+    "reviews_section": {
+      "layout": "grid grid-cols-1 md:grid-cols-3 gap-6",
+      "card_style": "bg-white p-8 rounded-3xl border border-slate-100 shadow-sm",
+      "features": ["3-6 Review cards with 5 stars and avatar", "Add review form (Dialog component)"]
+    },
+    "final_cta": {
+      "style": "bg-blue-600 text-white rounded-3xl p-12 text-center relative overflow-hidden",
+      "content": "Heading: 'Spraw swojemu psu radość już dziś', Button: 'Kup teraz' (bg-white text-blue-600)"
+    },
+    "footer": {
+      "style": "bg-white border-t border-slate-100 py-12 text-slate-500 text-sm",
+      "content": "Polityka prywatności, Regulamin, Kontakt, Prawa autorskie"
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "strategy": "Rounded, friendly icons matching the Nunito font. Stroke width 2.5. Use for Feature Grid, Nav, and Product Badges."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_product_main",
+        "url": "https://images.pexels.com/photos/35382669/pexels-photo-35382669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Charming white dog lounging indoors with a vibrant ball (main hero image)"
+      },
+      {
+        "category": "product_gallery_1",
+        "url": "https://images.unsplash.com/photo-1768058430062-9e8309e7e665?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
+        "description": "Golden retriever dog holding a yellow ball in its mouth"
+      },
+      {
+        "category": "product_gallery_2",
+        "url": "https://images.unsplash.com/photo-1766001868513-bdacfd5e6826?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHw0fHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
+        "description": "A golden retriever with a ball in the snow"
+      },
+      {
+        "category": "product_gallery_3",
+        "url": "https://images.unsplash.com/photo-1775036471945-2893a7236204?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
+        "description": "A dog chews on a colorful toy on the floor"
+      },
+      {
+        "category": "review_avatar_1",
+        "url": "https://images.pexels.com/photos/18871227/pexels-photo-18871227.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Bearded man portrait"
+      },
+      {
+        "category": "review_avatar_2",
+        "url": "https://images.pexels.com/photos/7047890/pexels-photo-7047890.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Cheerful young man portrait"
+      }
+    ]
+  },
+  "shadcn_customizations": {
+    "sheet": "Use for the slide-out cart (right). Customize background to white, apply rounded-l-3xl.",
+    "button": "Apply rounded-2xl, soft shadows, scale transform on hover for a playful e-commerce feel.",
+    "dialog": "Use for 'Add Review'. Rounded-3xl, backdrop-blur overlay."
+  },
+  "testing": {
+    "attributes": [
+      "data-testid='navbar-cart-button'",
+      "data-testid='hero-add-to-cart-button'",
+      "data-testid='quantity-increment'",
+      "data-testid='quantity-decrement'",
+      "data-testid='cart-drawer-checkout'",
+      "data-testid='add-review-submit'"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build a high-conversion, single-page e-commerce layout in React + Tailwind CSS (using .js or .jsx, NOT TypeScript).",
+    "Theme Strategy: Implement the '6 - Vibrant Play' archetype. Use bright white backgrounds, soft blue accents (#2563EB) for trust, and vibrant orange (#F97316) exclusively for primary CTAs (Add to Cart).",
+    "Layout Requirements: Use CSS Grid for the hero section. Left column must be a sticky image gallery (large main image + thumbnails). Right column must contain product details, marquee, price, and CTA.",
+    "Typography: Import 'Nunito' for headings (font-heading) and 'DM Sans' for body text. DO NOT use Inter.",
+    "Animations: Implement a continuously moving 'Marquee' for product benefits just above the Add to Cart section. Use soft hover scaling for all interactive elements.",
+    "Cart: Use Shadcn's Sheet component for the 'Slide-Out Cart'. Trigger it via the navbar cart icon and the 'Dodaj do koszyka' button.",
+    "Forms & Interactivity: Create a fully functional (mocked) quantity selector. Add a Shadcn Dialog for the 'Add Review' form.",
+    "Mock Integrations: MOCK the Stripe Checkout integration (e.g., clicking checkout shows a success toast).",
+    "Testing: Add 'data-testid' attributes to all interactive elements as listed in the testing section.",
+    "Use ONLY the image URLs provided in the media section. DO NOT use placeholder images."
+  ]
+}
