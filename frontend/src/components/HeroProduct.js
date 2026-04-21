@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star, Minus, Plus, ShoppingBag, Zap, Truck, BatteryFull, Target, Flame, Check } from "lucide-react";
+import { Star, Minus, Plus, ShoppingBag, Zap, Truck, BatteryFull, Target, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
@@ -46,10 +46,6 @@ export const HeroProduct = ({ product }) => {
               data-testid="hero-main-image"
             />
             <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
-              <span className="px-3 py-1.5 rounded-full bg-stone-900 text-white text-xs font-extrabold tracking-wider shadow-lg flex items-center gap-1.5">
-                <Flame className="h-3 w-3 text-orange-400" />
-                VIRAL NA TIKTOKU
-              </span>
               <span className="px-3 py-1.5 rounded-full bg-orange-500 text-white text-xs font-extrabold tracking-wider shadow-md">
                 -{discount}%
               </span>
@@ -60,7 +56,7 @@ export const HeroProduct = ({ product }) => {
           </div>
 
           {/* Thumbnails */}
-          <div className="grid grid-cols-4 gap-3 mt-4">
+          <div className="grid grid-cols-3 gap-3 mt-4">
             {gallery.map((img, i) => (
               <button
                 key={i}

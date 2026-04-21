@@ -51,7 +51,7 @@ class Product(BaseModel):
         "Automatycznie się porusza",
         "Idealna dla aktywnych psów",
         "Bezpieczna i trwała",
-        "Ładowanie USB",
+        "Ładowanie USB 🔌",
     ]
 
 

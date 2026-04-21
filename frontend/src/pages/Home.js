@@ -27,7 +27,7 @@ const DEFAULT_PRODUCT = {
     "Automatycznie się porusza",
     "Idealna dla aktywnych psów",
     "Bezpieczna i trwała",
-    "Ładowanie USB-C",
+    "Ładowanie USB 🔌",
   ],
 };
 
