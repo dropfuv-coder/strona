@@ -26,14 +26,14 @@ Sklep jednoproduktowy „Psia Piłka" (elektryczna piłka dla psa). Minimalistyc
 - Slide-out cart (Shadcn Sheet)
 - Pełne Stripe Checkout z polling statusu
 
-## Implemented (2026-02-20)
+## Implemented (2026-02-20 | Updated 2026-04-21 v2 Orange Redesign)
+- ✅ **v2 Redesign**: Ciepła pomarańczowa paleta (orange-500/600 + stone-900). Nowa cena **49,99 zł** (było 62,49 zł, -20%).
+- ✅ Nowe sekcje: **AnnouncementBar** (odliczanie HH:MM:SS z localStorage), **PromoMarquee** (ruchomy pasek między sekcjami), **PackageContents** (co w pudełku), **ComparisonTable** (porównanie vs konkurencja), **FAQSection** (akordeon 7 pytań), **StickyMobileCart** (przypięty CTA na dole na mobile).
+- ✅ Usunięto: wszystkie wzmianki o gwarancji zwrotu i 30-dniowym zwrocie.
 - ✅ Backend REST API: `/api/product`, `/api/reviews` (GET/POST), `/api/checkout/session` (POST), `/api/checkout/status/{id}` (GET), `/api/webhook/stripe` (POST)
-- ✅ Seed 6 realnych opinii na startup
 - ✅ MongoDB collections: `reviews`, `payment_transactions`
-- ✅ Frontend: pełna strona produktu z animacjami (marquee, fade-up, hover), slide-out cart, dialog dodawania opinii, success page z polling
-- ✅ Stripe test key skonfigurowany (sk_test_emergent); full checkout redirect + post-payment status polling
-- ✅ Responsywność (mobile + desktop)
-- ✅ data-testid na wszystkich interaktywnych elementach
+- ✅ Stripe test key skonfigurowany; checkout z ceną 49,99 zł × qty (amount_total = 4999 × qty cents)
+- ✅ 100% testów (backend 9/9 + frontend 22/22 flows)
 
 ## Backlog (P1/P2)
 - **P1**: Email potwierdzenia zamówienia (Resend/SendGrid) + formularz adresu dostawy w Stripe
