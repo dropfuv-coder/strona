@@ -36,11 +36,11 @@ api_router = APIRouter(prefix="/api")
 class Product(BaseModel):
     id: str = "psia-pilka-main"
     name: str = "Psia Piłka"
-    price: float = 149.99
-    old_price: float = 229.99
+    price: float = 49.99
+    old_price: float = 62.49
     currency: str = "pln"
     rating: float = 4.9
-    reviews_count: int = 487
+    reviews_count: int = 132847
     benefits: List[str] = [
         "Automatycznie się porusza",
         "Idealna dla aktywnych psów",
@@ -81,7 +81,7 @@ class PaymentTransaction(BaseModel):
 
 
 # Product stored in backend (security – never trust frontend price)
-PRODUCT_PRICE_PLN = 149.99
+PRODUCT_PRICE_PLN = 49.99
 PRODUCT_NAME = "Psia Piłka"
 
 

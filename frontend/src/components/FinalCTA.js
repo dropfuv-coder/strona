@@ -28,19 +28,19 @@ export const FinalCTA = ({ product }) => {
   return (
     <section className="py-20 sm:py-28 bg-white" data-testid="final-cta-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-blue-600 p-10 sm:p-16 text-center shadow-2xl shadow-blue-600/20">
+        <div className="relative overflow-hidden rounded-3xl bg-orange-600 p-10 sm:p-16 text-center shadow-2xl shadow-orange-600/20">
           {/* Decorative shapes */}
-          <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-500 opacity-50" />
+          <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-orange-500 opacity-50" />
           <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-orange-500/30" />
           <div className="relative">
-            <span className="text-xs font-extrabold tracking-[0.3em] uppercase text-blue-200">
-              Oferta limitowana
+            <span className="text-xs font-extrabold tracking-[0.3em] uppercase text-orange-200">
+              Tylko dziś -20%
             </span>
             <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-4 max-w-3xl mx-auto leading-tight">
               Spraw swojemu psu radość już dziś
             </h2>
-            <p className="text-blue-100 text-lg mt-5 max-w-xl mx-auto">
-              Dołącz do {product?.reviews_count || 487}+ zadowolonych właścicieli. Darmowa dostawa i 30-dniowa gwarancja zwrotu.
+            <p className="text-orange-100 text-lg mt-5 max-w-xl mx-auto">
+              Dołącz do {(product?.reviews_count || 132847).toLocaleString("pl-PL")}+ zadowolonych właścicieli. Darmowa dostawa już dziś.
             </p>
             <Button
               onClick={buyNow}

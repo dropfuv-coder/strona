@@ -21,8 +21,8 @@ class TestProduct:
         assert r.status_code == 200
         data = r.json()
         assert data["name"] == "Psia Piłka"
-        assert data["price"] == 149.99
-        assert data["old_price"] == 229.99
+        assert data["price"] == 49.99
+        assert data["old_price"] == 62.49
         assert data["currency"] == "pln"
         assert isinstance(data["benefits"], list) and len(data["benefits"]) >= 3
 
@@ -66,7 +66,7 @@ class TestCheckout:
     session_id_holder = {}
 
     def test_create_checkout_session(self, session):
-        payload = {"quantity": 2, "origin_url": BASE_URL}
+        payload = {"quantity": 1, "origin_url": BASE_URL}
         r = session.post(f"{API}/checkout/session", json=payload, timeout=30)
         assert r.status_code == 200, r.text
         data = r.json()
@@ -74,6 +74,13 @@ class TestCheckout:
         assert data["url"].startswith("https://checkout.stripe.com"), f"Unexpected URL: {data['url']}"
         assert isinstance(data["session_id"], str) and len(data["session_id"]) > 0
         TestCheckout.session_id_holder["sid"] = data["session_id"]
+
+    def test_create_checkout_session_qty2(self, session):
+        payload = {"quantity": 2, "origin_url": BASE_URL}
+        r = session.post(f"{API}/checkout/session", json=payload, timeout=30)
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert data["url"].startswith("https://checkout.stripe.com")
 
     def test_checkout_status(self, session):
         sid = TestCheckout.session_id_holder.get("sid")
@@ -86,6 +93,8 @@ class TestCheckout:
         assert "payment_status" in data
         assert "status" in data
         assert data["currency"] == "pln"
+        # For qty=1, amount_total should be 4999 cents (49.99 PLN)
+        assert data.get("amount_total") == 4999, f"Expected 4999, got {data.get('amount_total')}"
 
     def test_checkout_invalid_quantity(self, session):
         r = session.post(f"{API}/checkout/session", json={"quantity": 0, "origin_url": BASE_URL}, timeout=15)

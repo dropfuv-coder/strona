@@ -22,14 +22,14 @@ export const ReviewsSection = () => {
     : "4.9";
 
   return (
-    <section className="py-20 sm:py-24 bg-slate-50" data-testid="reviews-section">
+    <section className="py-20 sm:py-24 bg-stone-50" data-testid="reviews-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
             <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-orange-500">
               Opinie klientów
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mt-3">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 mt-3">
               Zakochali się w Psiej Piłce
             </h2>
             <div className="flex items-center gap-3 mt-4">
@@ -38,8 +38,8 @@ export const ReviewsSection = () => {
                   <Star key={i} className="h-5 w-5 text-orange-500 fill-orange-500" />
                 ))}
               </div>
-              <span className="font-bold text-slate-900">{avgRating} / 5</span>
-              <span className="text-slate-400 text-sm">({reviews.length} opinii)</span>
+              <span className="font-bold text-stone-900">{avgRating} / 5</span>
+              <span className="text-stone-400 text-sm">({reviews.length} opinii)</span>
             </div>
           </div>
 
@@ -51,21 +51,21 @@ export const ReviewsSection = () => {
             <div
               key={r.id}
               data-testid="review-card"
-              className="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-white p-7 rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: r.rating }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 text-orange-500 fill-orange-500" />
                 ))}
               </div>
-              <p className="text-slate-700 leading-relaxed">{r.comment}</p>
-              <div className="mt-5 pt-5 border-t border-slate-100 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-blue-600 text-white font-heading font-bold flex items-center justify-center">
+              <p className="text-stone-700 leading-relaxed">{r.comment}</p>
+              <div className="mt-5 pt-5 border-t border-stone-100 flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-orange-600 text-white font-heading font-bold flex items-center justify-center">
                   {r.name.charAt(0)}
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">{r.name}</div>
-                  <div className="text-xs text-slate-400">Zweryfikowany zakup</div>
+                  <div className="font-bold text-stone-900">{r.name}</div>
+                  <div className="text-xs text-stone-400">Zweryfikowany zakup</div>
                 </div>
               </div>
             </div>

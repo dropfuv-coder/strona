@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -41,7 +41,7 @@ export const AddReviewDialog = ({ onReviewAdded }) => {
         <Button
           data-testid="open-add-review-button"
           variant="outline"
-          className="rounded-2xl border-2 border-blue-200 bg-white text-blue-600 hover:bg-blue-50 font-bold"
+          className="rounded-2xl border-2 border-orange-200 bg-white text-orange-600 hover:bg-orange-50 font-bold"
         >
           <MessageSquarePlus className="h-4 w-4 mr-2" />
           Dodaj opinię
@@ -54,7 +54,7 @@ export const AddReviewDialog = ({ onReviewAdded }) => {
         </DialogHeader>
         <div className="space-y-4 mt-2">
           <div>
-            <label className="text-sm font-semibold text-slate-700">Imię</label>
+            <label className="text-sm font-semibold text-stone-700">Imię</label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -64,7 +64,7 @@ export const AddReviewDialog = ({ onReviewAdded }) => {
             />
           </div>
           <div>
-            <label className="text-sm font-semibold text-slate-700">Ocena</label>
+            <label className="text-sm font-semibold text-stone-700">Ocena</label>
             <div className="flex gap-1 mt-2">
               {[1, 2, 3, 4, 5].map((i) => (
                 <button
@@ -76,7 +76,7 @@ export const AddReviewDialog = ({ onReviewAdded }) => {
                 >
                   <Star
                     className={`h-7 w-7 ${
-                      i <= rating ? "text-orange-500 fill-orange-500" : "text-slate-200"
+                      i <= rating ? "text-orange-500 fill-orange-500" : "text-stone-200"
                     }`}
                   />
                 </button>
@@ -84,7 +84,7 @@ export const AddReviewDialog = ({ onReviewAdded }) => {
             </div>
           </div>
           <div>
-            <label className="text-sm font-semibold text-slate-700">Komentarz</label>
+            <label className="text-sm font-semibold text-stone-700">Komentarz</label>
             <Textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}

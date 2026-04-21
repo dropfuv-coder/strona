@@ -12,7 +12,7 @@ export const CartDrawer = ({ product }) => {
   const { quantity, open, setOpen, updateQuantity, removeItem } = useCart();
   const [loading, setLoading] = useState(false);
 
-  const subtotal = quantity * (product?.price || 149.99);
+  const subtotal = quantity * (product?.price || 49.99);
 
   const checkout = async () => {
     if (quantity < 1) return;
@@ -39,44 +39,44 @@ export const CartDrawer = ({ product }) => {
         className="w-full sm:max-w-md bg-white rounded-l-3xl p-0 flex flex-col"
         data-testid="cart-drawer"
       >
-        <SheetHeader className="px-6 py-5 border-b border-slate-100">
+        <SheetHeader className="px-6 py-5 border-b border-stone-100">
           <SheetTitle className="font-heading text-2xl font-black flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-blue-600" /> Twój koszyk
+            <ShoppingBag className="h-5 w-5 text-orange-600" /> Twój koszyk
           </SheetTitle>
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {quantity === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-20" data-testid="cart-empty">
-              <div className="h-20 w-20 rounded-full bg-slate-50 flex items-center justify-center mb-5">
-                <ShoppingBag className="h-9 w-9 text-slate-300" />
+              <div className="h-20 w-20 rounded-full bg-stone-50 flex items-center justify-center mb-5">
+                <ShoppingBag className="h-9 w-9 text-stone-300" />
               </div>
-              <p className="font-heading text-xl font-bold text-slate-900">Koszyk jest pusty</p>
-              <p className="text-slate-500 text-sm mt-2">Dodaj produkt, aby kontynuować</p>
+              <p className="font-heading text-xl font-bold text-stone-900">Koszyk jest pusty</p>
+              <p className="text-stone-500 text-sm mt-2">Dodaj produkt, aby kontynuować</p>
               <Button
                 onClick={() => setOpen(false)}
-                className="mt-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
+                className="mt-6 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold"
               >
                 Kontynuuj zakupy
               </Button>
             </div>
           ) : (
             <div className="space-y-4" data-testid="cart-items">
-              <div className="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <div className="flex gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100">
                 <img
                   src="https://images.pexels.com/photos/35382669/pexels-photo-35382669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
                   alt="Psia Piłka"
                   className="h-20 w-20 rounded-xl object-cover"
                 />
                 <div className="flex-1 min-w-0">
-                  <div className="font-heading font-extrabold text-slate-900">{product?.name || "Psia Piłka"}</div>
-                  <div className="text-sm text-slate-500 mt-1">Elektryczna piłka</div>
+                  <div className="font-heading font-extrabold text-stone-900">{product?.name || "Psia Piłka"}</div>
+                  <div className="text-sm text-stone-500 mt-1">Elektryczna piłka</div>
                   <div className="flex items-center justify-between mt-2">
-                    <div className="flex items-center gap-2 bg-white rounded-xl border border-slate-100 px-2 py-1">
+                    <div className="flex items-center gap-2 bg-white rounded-xl border border-stone-100 px-2 py-1">
                       <button
                         onClick={() => updateQuantity(quantity - 1)}
                         data-testid="cart-qty-decrement"
-                        className="h-7 w-7 rounded-lg hover:bg-blue-50 hover:text-blue-600 flex items-center justify-center"
+                        className="h-7 w-7 rounded-lg hover:bg-orange-50 hover:text-orange-600 flex items-center justify-center"
                       >
                         <Minus className="h-3 w-3" />
                       </button>
@@ -84,13 +84,13 @@ export const CartDrawer = ({ product }) => {
                       <button
                         onClick={() => updateQuantity(quantity + 1)}
                         data-testid="cart-qty-increment"
-                        className="h-7 w-7 rounded-lg hover:bg-blue-50 hover:text-blue-600 flex items-center justify-center"
+                        className="h-7 w-7 rounded-lg hover:bg-orange-50 hover:text-orange-600 flex items-center justify-center"
                       >
                         <Plus className="h-3 w-3" />
                       </button>
                     </div>
-                    <span className="font-heading font-extrabold text-slate-900">
-                      {formatPLN(quantity * (product?.price || 149.99))}
+                    <span className="font-heading font-extrabold text-stone-900">
+                      {formatPLN(quantity * (product?.price || 49.99))}
                     </span>
                   </div>
                 </div>
@@ -98,7 +98,7 @@ export const CartDrawer = ({ product }) => {
                   onClick={removeItem}
                   data-testid="cart-remove-item"
                   aria-label="Usuń"
-                  className="h-9 w-9 rounded-xl hover:bg-red-50 hover:text-red-500 text-slate-400 flex items-center justify-center transition-colors shrink-0"
+                  className="h-9 w-9 rounded-xl hover:bg-red-50 hover:text-red-500 text-stone-400 flex items-center justify-center transition-colors shrink-0"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -108,14 +108,14 @@ export const CartDrawer = ({ product }) => {
         </div>
 
         {quantity > 0 && (
-          <div className="border-t border-slate-100 p-6 space-y-4 bg-white">
+          <div className="border-t border-stone-100 p-6 space-y-4 bg-white">
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 text-sm">Dostawa</span>
+              <span className="text-stone-500 text-sm">Dostawa</span>
               <span className="font-semibold text-emerald-600 text-sm">Darmowa</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="font-heading font-bold text-lg text-slate-900">Razem</span>
-              <span className="font-heading font-black text-2xl text-slate-900" data-testid="cart-subtotal">
+              <span className="font-heading font-bold text-lg text-stone-900">Razem</span>
+              <span className="font-heading font-black text-2xl text-stone-900" data-testid="cart-subtotal">
                 {formatPLN(subtotal)}
               </span>
             </div>
@@ -133,7 +133,7 @@ export const CartDrawer = ({ product }) => {
                 "Przejdź do płatności"
               )}
             </Button>
-            <p className="text-center text-xs text-slate-400">
+            <p className="text-center text-xs text-stone-400">
               Bezpieczna płatność obsługiwana przez Stripe
             </p>
           </div>

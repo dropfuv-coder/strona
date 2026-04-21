@@ -1,0 +1,41 @@
+{
+  "summary": "Iteration 2: Verified orange redesign of Psia Piłka (49.99 PLN / 62.49 PLN old / -20%). Backend 9/9 pytest tests PASS including /api/checkout/status returning amount_total=4999 cents (previous iteration-1 bug is FIXED via direct stripe SDK). Frontend all 22 requested flows work end-to-end: announcement bar + countdown HH:MM:SS, hero price + strikethrough + -20% badge, navbar cart drawer, qty +/-, add-to-cart (subtotal 49,99 zł for qty=1 and 99,98 zł for qty=2), Stripe checkout redirect to actual Stripe page showing 'PLN 49.99', PromoMarquee, PackageContents (3 items), ComparisonTable (7 rows), FAQSection (7 items with working accordion), AddReviewDialog open/submit/close, Gallery 4 thumbs switching main image, FinalCTA, StickyMobileCart visible after scroll >700px on mobile with price + 'Kup teraz' button. No forbidden phrases present ('gwarancja zwrotu', '30-dniowa gwarancja', 'łatwy zwrot' all absent). No JS console/page errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "AddReviewDialog", "issues": ["Name input and comment textarea lack data-testid (review-name / review-comment). Placeholder-based selectors work today but testids would be more robust. Not blocking."]},
+      {"screen": "StickyMobileCart container", "issues": ["The sticky-mobile-cart root element registers is_visible()=False in Playwright even though children (price text, sticky-buy-button) are visible in screenshot. Likely a fixed-positioning + height=auto edge case or zero-size wrapper. Visual behaviour is correct; this is a test-tooling nuance only."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional/low priority) Add data-testid='review-name' and data-testid='review-comment' to AddReviewDialog inputs for selector robustness.",
+    "(Optional/low priority) Ensure StickyMobileCart root wrapper has a non-zero content box so automated visibility checks pass; currently children render fine visually."
+  ],
+  "critical_code_review_comments": [
+    "server.py:105 logger.info called inside seed_reviews before logger is defined at line 266 — would throw NameError on startup if any seed actually runs and the collection is empty. Today reviews are already seeded so the branch is not taken, but a fresh DB will crash the startup hook. Move logger init (lines 262-266) above the @app.on_event('startup') definition, or remove the log line.",
+    "server.py:229 stripe_webhook still uses emergentintegrations.StripeCheckout.handle_webhook — if that path suffers the same StripeObject-vs-dict Pydantic issue the fallback on /status will hide it but webhooks will silently fail to persist paid state. Consider migrating to stripe_sdk.Webhook.construct_event for parity with the fixed status endpoint.",
+    "server.py:84 PRODUCT_PRICE_PLN duplicates Product.price default (49.99). Keep a single source of truth to prevent future drift between /product response and checkout amount.",
+    "server.py POST /api/reviews returns 200 instead of 201 Created (REST semantics).",
+    "CORS_ORIGINS defaults to '*' with allow_credentials=True — browsers reject this combo; tighten for production.",
+    "Home.js:21-22 DEFAULT_PRODUCT hardcodes 49.99 / 62.49, duplicating backend values. If price ever changes again this must be kept in sync (or render only after API fetch)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "100% of requested flows"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "Created TEST_Iter2User and TEST_Reviewer reviews via POST /api/reviews during testing (visible in /api/reviews list).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All 22 review-request bullets verified green. Backend tests extended to cover new price (49.99/62.49) and amount_total=4999 cents for qty=1; also added a qty=2 checkout session test. iteration-1's /api/checkout/status 500 is fully fixed. Only non-blocking improvements remain: startup-hook logger ordering bug (cold DB), webhook still on emergentintegrations, minor data-testids on review dialog inputs, and duplicated price constant between server.py and Home.js.",
+  "rca of the issue": "N/A — no blocking bugs found this iteration. Previous iteration's 500 on /api/checkout/status was resolved by switching from emergentintegrations' Pydantic-validated response to stripe SDK's Session.retrieve plus DB fallback (server.py:178-226). Confirmed by pytest assertion on amount_total=4999."
+}

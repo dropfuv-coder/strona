@@ -14,11 +14,11 @@ export const GallerySection = () => {
             <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-orange-500">
               Galeria
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mt-3">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 mt-3">
               Piłka w akcji
             </h2>
           </div>
-          <p className="text-slate-500 max-w-md">
+          <p className="text-stone-500 max-w-md">
             Zobacz jak psy naszych klientów bawią się Psią Piłką w domu i na dworze.
           </p>
         </div>
@@ -28,7 +28,7 @@ export const GallerySection = () => {
             <div
               key={i}
               data-testid={`gallery-image-${i}`}
-              className={`relative overflow-hidden rounded-3xl bg-slate-100 group ${
+              className={`relative overflow-hidden rounded-3xl bg-stone-100 group ${
                 i === 0 ? "col-span-2 row-span-2 aspect-square" : "aspect-square"
               }`}
             >

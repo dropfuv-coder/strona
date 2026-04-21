@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star, Minus, Plus, ShoppingBag, ShieldCheck, Truck, RotateCcw, Zap, Usb, Heart, Check } from "lucide-react";
+import { Star, Minus, Plus, ShoppingBag, Zap, Truck, BatteryFull, Target, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
@@ -12,7 +12,7 @@ const GALLERY = [
   "https://images.unsplash.com/photo-1775036471945-2893a7236204?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
 ];
 
-const BENEFIT_ICONS = [Zap, Heart, ShieldCheck, Usb];
+const BENEFIT_ICONS = [Zap, Target, BatteryFull, Truck];
 
 const formatPLN = (n) => new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " zł";
 
@@ -33,19 +33,23 @@ export const HeroProduct = ({ product }) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
         {/* LEFT: Gallery */}
         <div className="lg:sticky lg:top-24">
-          <div className="relative rounded-3xl overflow-hidden bg-slate-50 aspect-square shadow-md shadow-slate-200/60 fade-up">
+          <div className="relative rounded-3xl overflow-hidden bg-stone-50 aspect-square shadow-md shadow-stone-200/60 fade-up">
             <img
               src={GALLERY[activeImg]}
               alt="Psia Piłka – elektryczna piłka dla psa"
               className="w-full h-full object-cover"
               data-testid="hero-main-image"
             />
-            <div className="absolute top-4 left-4 flex gap-2">
-              <span className="px-3 py-1 rounded-full bg-orange-500 text-white text-xs font-extrabold tracking-wide shadow-md shadow-orange-500/30">
+            <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
+              <span className="px-3 py-1.5 rounded-full bg-stone-900 text-white text-xs font-extrabold tracking-wider shadow-lg flex items-center gap-1.5">
+                <Flame className="h-3 w-3 text-orange-400" />
+                VIRAL NA TIKTOKU
+              </span>
+              <span className="px-3 py-1.5 rounded-full bg-orange-500 text-white text-xs font-extrabold tracking-wider shadow-md">
                 -{discount}%
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur text-blue-600 text-xs font-extrabold">
-                BESTSELLER
+              <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-stone-900 text-xs font-extrabold tracking-wider">
+                OSTATNIE SZTUKI
               </span>
             </div>
           </div>
@@ -57,8 +61,8 @@ export const HeroProduct = ({ product }) => {
                 key={i}
                 onClick={() => setActiveImg(i)}
                 data-testid={`gallery-thumb-${i}`}
-                className={`rounded-2xl overflow-hidden aspect-square bg-slate-50 transition-all ${
-                  activeImg === i ? "ring-2 ring-blue-600 ring-offset-2" : "hover:ring-2 hover:ring-slate-200"
+                className={`rounded-2xl overflow-hidden aspect-square bg-stone-50 transition-all ${
+                  activeImg === i ? "ring-2 ring-orange-600 ring-offset-2" : "hover:ring-2 hover:ring-stone-200"
                 }`}
               >
                 <img src={img} alt={`Podgląd ${i + 1}`} className="w-full h-full object-cover" />
@@ -76,25 +80,28 @@ export const HeroProduct = ({ product }) => {
                 <Star key={i} className="h-5 w-5 text-orange-500 fill-orange-500" />
               ))}
             </div>
-            <span className="text-slate-900 font-bold" data-testid="product-rating">
+            <span className="text-stone-900 font-bold" data-testid="product-rating">
               {product.rating} / 5
             </span>
-            <span className="text-slate-400 text-sm">({product.reviews_count} opinii)</span>
+            <span className="text-stone-400 text-sm">({product.reviews_count} opinii)</span>
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900" data-testid="product-title">
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-stone-900" data-testid="product-title">
             {product.name}
           </h1>
-          <p className="mt-4 text-lg text-slate-600 leading-relaxed max-w-xl">
+          <p className="mt-4 text-lg text-stone-600 leading-relaxed max-w-xl">
             Elektryczna, samojeżdżąca piłka, która zmieni nudne popołudnia Twojego psa w godziny aktywnej zabawy.
           </p>
 
           {/* Price */}
-          <div className="flex items-end gap-4 mt-6">
-            <span className="font-heading text-5xl font-black text-slate-900" data-testid="product-price">
+          <div className="flex items-end gap-4 mt-6 flex-wrap">
+            <span className="font-heading text-5xl sm:text-6xl font-black text-stone-900" data-testid="product-price">
               {formatPLN(product.price)}
             </span>
-            <span className="text-xl text-slate-400 line-through mb-1">{formatPLN(product.old_price)}</span>
+            <span className="text-xl text-stone-400 line-through mb-2">{formatPLN(product.old_price)}</span>
+            <span className="mb-2 px-2.5 py-1 rounded-lg bg-orange-500 text-white text-xs font-black tracking-wide">
+              OSZCZĘDZASZ -{discount}%
+            </span>
           </div>
 
           {/* Benefits list */}
@@ -103,10 +110,10 @@ export const HeroProduct = ({ product }) => {
               const Icon = BENEFIT_ICONS[i] || Check;
               return (
                 <li key={i} className="flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <span className="h-9 w-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
                     <Icon className="h-5 w-5" strokeWidth={2.5} />
                   </span>
-                  <span className="text-slate-700 font-medium">{b}</span>
+                  <span className="text-stone-700 font-medium">{b}</span>
                 </li>
               );
             })}
@@ -116,21 +123,21 @@ export const HeroProduct = ({ product }) => {
 
           {/* Quantity + Add to Cart */}
           <div className="flex flex-col sm:flex-row gap-4 items-stretch">
-            <div className="flex items-center justify-between gap-4 border-2 border-slate-100 rounded-2xl px-3 py-2 bg-slate-50 w-full sm:w-36">
+            <div className="flex items-center justify-between gap-4 border-2 border-stone-100 rounded-2xl px-3 py-2 bg-stone-50 w-full sm:w-36">
               <button
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 data-testid="quantity-decrement"
-                className="h-10 w-10 rounded-xl bg-white hover:bg-blue-50 hover:text-blue-600 flex items-center justify-center transition-colors"
+                className="h-10 w-10 rounded-xl bg-white hover:bg-orange-50 hover:text-orange-600 flex items-center justify-center transition-colors"
               >
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="font-heading font-bold text-xl text-slate-900 tabular-nums" data-testid="quantity-value">
+              <span className="font-heading font-bold text-xl text-stone-900 tabular-nums" data-testid="quantity-value">
                 {qty}
               </span>
               <button
                 onClick={() => setQty((q) => Math.min(10, q + 1))}
                 data-testid="quantity-increment"
-                className="h-10 w-10 rounded-xl bg-white hover:bg-blue-50 hover:text-blue-600 flex items-center justify-center transition-colors"
+                className="h-10 w-10 rounded-xl bg-white hover:bg-orange-50 hover:text-orange-600 flex items-center justify-center transition-colors"
               >
                 <Plus className="h-4 w-4" />
               </button>
@@ -147,10 +154,10 @@ export const HeroProduct = ({ product }) => {
           </div>
 
           {/* Trust badges */}
-          <div className="grid grid-cols-3 gap-3 mt-8 pt-8 border-t border-slate-100">
-            <TrustBadge icon={ShieldCheck} label="Bezpieczna płatność" />
-            <TrustBadge icon={Truck} label="Szybka dostawa" />
-            <TrustBadge icon={RotateCcw} label="Łatwy zwrot" />
+          <div className="grid grid-cols-3 gap-3 mt-8 pt-8 border-t border-stone-100">
+            <TrustBadge icon={Truck} label="Darmowa dostawa" />
+            <TrustBadge icon={BatteryFull} label="Długa bateria" />
+            <TrustBadge icon={Zap} label="Wytrzymała" />
           </div>
         </div>
       </div>
@@ -160,10 +167,10 @@ export const HeroProduct = ({ product }) => {
 
 const TrustBadge = ({ icon: Icon, label }) => (
   <div className="flex flex-col items-center text-center gap-2">
-    <span className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+    <span className="h-10 w-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
       <Icon className="h-5 w-5" strokeWidth={2.5} />
     </span>
-    <span className="text-xs sm:text-sm font-semibold text-slate-700">{label}</span>
+    <span className="text-xs sm:text-sm font-semibold text-stone-700">{label}</span>
   </div>
 );
 
