@@ -103,3 +103,64 @@ class TestCheckout:
     def test_checkout_status_unknown(self, session):
         r = session.get(f"{API}/checkout/status/nonexistent_sess_xyz_123", timeout=15)
         assert r.status_code == 404
+
+
+# ---------- Checkout color variant ----------
+class TestCheckoutColor:
+    """New color variant field tests (orange/blue)."""
+
+    def _verify_color_in_db(self, session_id, expected_color):
+        """Query Mongo via motor through a pymongo client to validate stored metadata.color."""
+        from pymongo import MongoClient
+        mongo_url = os.environ.get("MONGO_URL", "mongodb://localhost:27017")
+        db_name = os.environ.get("DB_NAME", "test_database")
+        client = MongoClient(mongo_url)
+        try:
+            doc = client[db_name].payment_transactions.find_one({"session_id": session_id})
+            assert doc is not None, f"No tx for session {session_id}"
+            assert doc.get("metadata", {}).get("color") == expected_color, (
+                f"Expected metadata.color={expected_color}, got {doc.get('metadata')}"
+            )
+        finally:
+            client.close()
+
+    def test_checkout_color_orange_persisted(self, session):
+        r = session.post(
+            f"{API}/checkout/session",
+            json={"quantity": 1, "color": "orange", "origin_url": BASE_URL},
+            timeout=30,
+        )
+        assert r.status_code == 200, r.text
+        sid = r.json()["session_id"]
+        self._verify_color_in_db(sid, "orange")
+
+    def test_checkout_color_blue_persisted(self, session):
+        r = session.post(
+            f"{API}/checkout/session",
+            json={"quantity": 1, "color": "blue", "origin_url": BASE_URL},
+            timeout=30,
+        )
+        assert r.status_code == 200, r.text
+        sid = r.json()["session_id"]
+        self._verify_color_in_db(sid, "blue")
+
+    def test_checkout_color_invalid_defaults_orange(self, session):
+        r = session.post(
+            f"{API}/checkout/session",
+            json={"quantity": 1, "color": "purple", "origin_url": BASE_URL},
+            timeout=30,
+        )
+        assert r.status_code == 200, r.text
+        sid = r.json()["session_id"]
+        self._verify_color_in_db(sid, "orange")
+
+    def test_checkout_color_missing_defaults_orange(self, session):
+        # No color field at all – should default to "orange"
+        r = session.post(
+            f"{API}/checkout/session",
+            json={"quantity": 1, "origin_url": BASE_URL},
+            timeout=30,
+        )
+        assert r.status_code == 200, r.text
+        sid = r.json()["session_id"]
+        self._verify_color_in_db(sid, "orange")

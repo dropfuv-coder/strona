@@ -8,7 +8,7 @@ const formatPLN = (n) =>
   new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " zł";
 
 export const StickyMobileCart = ({ product }) => {
-  const { addToCart } = useCart();
+  const { addToCart, color } = useCart();
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
 
@@ -26,6 +26,7 @@ export const StickyMobileCart = ({ product }) => {
     try {
       const { data } = await apiClient.post("/checkout/session", {
         quantity: 1,
+        color,
         origin_url: window.location.origin,
       });
       if (data.url) {

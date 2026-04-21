@@ -1,9 +1,6 @@
-const IMAGES = [
-  "https://images.pexels.com/photos/35382669/pexels-photo-35382669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.unsplash.com/photo-1768058430062-9e8309e7e665?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
-  "https://images.unsplash.com/photo-1766001868513-bdacfd5e6826?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHw0fHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
-  "https://images.unsplash.com/photo-1775036471945-2893a7236204?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
-];
+import { GALLERY_ALL } from "@/lib/variants";
+
+const IMAGES = GALLERY_ALL;
 
 export const GallerySection = () => {
   return (
@@ -19,7 +16,7 @@ export const GallerySection = () => {
             </h2>
           </div>
           <p className="text-stone-500 max-w-md">
-            Zobacz jak psy naszych klientów bawią się Psią Piłką w domu i na dworze.
+            Dostępna w dwóch wariantach kolorystycznych — pomarańczowym i niebieskim. Wybierz swój!
           </p>
         </div>
 
@@ -35,7 +32,7 @@ export const GallerySection = () => {
               <img
                 src={img}
                 alt={`Psia Piłka ${i + 1}`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-contain p-4 sm:p-6 transition-transform duration-500 group-hover:scale-105"
               />
             </div>
           ))}

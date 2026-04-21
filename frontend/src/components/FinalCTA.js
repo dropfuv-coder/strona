@@ -3,15 +3,18 @@ import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/api";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { useCart } from "@/context/CartContext";
 
 export const FinalCTA = ({ product }) => {
   const [loading, setLoading] = useState(false);
+  const { color } = useCart();
 
   const buyNow = async () => {
     setLoading(true);
     try {
       const { data } = await apiClient.post("/checkout/session", {
         quantity: 1,
+        color,
         origin_url: window.location.origin,
       });
       if (data.url) {

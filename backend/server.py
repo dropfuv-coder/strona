@@ -71,6 +71,7 @@ class ReviewCreate(BaseModel):
 
 class CheckoutRequest(BaseModel):
     quantity: int = 1
+    color: Optional[str] = "orange"
     origin_url: str
 
 
@@ -155,6 +156,10 @@ async def create_checkout_session(payload: CheckoutRequest, request: Request):
     webhook_url = f"{host_url}api/webhook/stripe"
     stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
 
+    color = (payload.color or "orange").lower()
+    if color not in ("orange", "blue"):
+        color = "orange"
+
     checkout_request = CheckoutSessionRequest(
         amount=total_amount,
         currency="pln",
@@ -163,6 +168,7 @@ async def create_checkout_session(payload: CheckoutRequest, request: Request):
         metadata={
             "product": "psia-pilka",
             "quantity": str(payload.quantity),
+            "color": color,
         },
     )
     session: CheckoutSessionResponse = await stripe_checkout.create_checkout_session(checkout_request)
@@ -172,7 +178,7 @@ async def create_checkout_session(payload: CheckoutRequest, request: Request):
         amount=total_amount,
         currency="pln",
         quantity=payload.quantity,
-        metadata={"product": "psia-pilka", "quantity": str(payload.quantity)},
+        metadata={"product": "psia-pilka", "quantity": str(payload.quantity), "color": color},
         payment_status="pending",
         status="initiated",
     )

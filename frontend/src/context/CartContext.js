@@ -5,9 +5,11 @@ const CartContext = createContext(null);
 export const CartProvider = ({ children }) => {
   const [quantity, setQuantity] = useState(0);
   const [open, setOpen] = useState(false);
+  const [color, setColor] = useState("orange"); // "orange" | "blue"
 
-  const addToCart = useCallback((qty = 1) => {
+  const addToCart = useCallback((qty = 1, selectedColor) => {
     setQuantity((q) => q + qty);
+    if (selectedColor) setColor(selectedColor);
     setOpen(true);
   }, []);
 
@@ -19,7 +21,7 @@ export const CartProvider = ({ children }) => {
 
   return (
     <CartContext.Provider
-      value={{ quantity, open, setOpen, addToCart, removeItem, updateQuantity }}
+      value={{ quantity, open, setOpen, addToCart, removeItem, updateQuantity, color, setColor }}
     >
       {children}
     </CartContext.Provider>

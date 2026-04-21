@@ -5,11 +5,12 @@ import { useCart } from "@/context/CartContext";
 import { Minus, Plus, Trash2, Loader2, ShoppingBag } from "lucide-react";
 import { apiClient } from "@/lib/api";
 import { toast } from "sonner";
+import { VARIANT_IMAGES, COLOR_META } from "@/lib/variants";
 
 const formatPLN = (n) => new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " zł";
 
 export const CartDrawer = ({ product }) => {
-  const { quantity, open, setOpen, updateQuantity, removeItem } = useCart();
+  const { quantity, open, setOpen, updateQuantity, removeItem, color } = useCart();
   const [loading, setLoading] = useState(false);
 
   const subtotal = quantity * (product?.price || 49.99);
@@ -20,6 +21,7 @@ export const CartDrawer = ({ product }) => {
     try {
       const { data } = await apiClient.post("/checkout/session", {
         quantity,
+        color,
         origin_url: window.location.origin,
       });
       if (data.url) {
@@ -64,13 +66,20 @@ export const CartDrawer = ({ product }) => {
             <div className="space-y-4" data-testid="cart-items">
               <div className="flex gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100">
                 <img
-                  src="https://images.pexels.com/photos/35382669/pexels-photo-35382669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                  src={VARIANT_IMAGES[color]?.[0] || VARIANT_IMAGES.orange[0]}
                   alt="Psia Piłka"
-                  className="h-20 w-20 rounded-xl object-cover"
+                  className="h-20 w-20 rounded-xl object-contain bg-white p-1"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="font-heading font-extrabold text-stone-900">{product?.name || "Psia Piłka"}</div>
-                  <div className="text-sm text-stone-500 mt-1">Elektryczna piłka</div>
+                  <div className="text-sm text-stone-500 mt-0.5 flex items-center gap-1.5">
+                    Kolor:
+                    <span
+                      className="inline-block h-3 w-3 rounded-full ring-1 ring-stone-200"
+                      style={{ backgroundColor: COLOR_META[color]?.hex || "#F97316" }}
+                    />
+                    <span className="font-semibold text-stone-700">{COLOR_META[color]?.label || "Pomarańczowy"}</span>
+                  </div>
                   <div className="flex items-center justify-between mt-2">
                     <div className="flex items-center gap-2 bg-white rounded-xl border border-stone-100 px-2 py-1">
                       <button

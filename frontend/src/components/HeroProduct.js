@@ -1,29 +1,34 @@
 import { useState } from "react";
-import { Star, Minus, Plus, ShoppingBag, Zap, Truck, BatteryFull, Target, Flame } from "lucide-react";
+import { Star, Minus, Plus, ShoppingBag, Zap, Truck, BatteryFull, Target, Flame, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
 import Marquee from "@/components/Marquee";
+import { VARIANT_IMAGES, COLOR_META } from "@/lib/variants";
 
-const GALLERY = [
-  "https://images.pexels.com/photos/35382669/pexels-photo-35382669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.unsplash.com/photo-1768058430062-9e8309e7e665?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
-  "https://images.unsplash.com/photo-1766001868513-bdacfd5e6826?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHw0fHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
-  "https://images.unsplash.com/photo-1775036471945-2893a7236204?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxkb2clMjB0b3klMjBiYWxsfGVufDB8fHx8MTc3NjcwOTEwNXww&ixlib=rb-4.1.0&q=85",
-];
+const GALLERY = null; // replaced by VARIANT_IMAGES per color
 
 const BENEFIT_ICONS = [Zap, Target, BatteryFull, Truck];
 
 const formatPLN = (n) => new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " zł";
 
 export const HeroProduct = ({ product }) => {
+  const { addToCart, color, setColor } = useCart();
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
-  const { addToCart } = useCart();
+
+  const gallery = VARIANT_IMAGES[color] || VARIANT_IMAGES.orange;
 
   const handleAdd = () => {
-    addToCart(qty);
-    toast.success("Dodano do koszyka!", { description: `${product.name} × ${qty}` });
+    addToCart(qty, color);
+    toast.success("Dodano do koszyka!", {
+      description: `${product.name} (${COLOR_META[color].label}) × ${qty}`,
+    });
+  };
+
+  const handleColor = (c) => {
+    setColor(c);
+    setActiveImg(0);
   };
 
   const discount = Math.round(((product.old_price - product.price) / product.old_price) * 100);
@@ -35,9 +40,9 @@ export const HeroProduct = ({ product }) => {
         <div className="lg:sticky lg:top-24">
           <div className="relative rounded-3xl overflow-hidden bg-stone-50 aspect-square shadow-md shadow-stone-200/60 fade-up">
             <img
-              src={GALLERY[activeImg]}
-              alt="Psia Piłka – elektryczna piłka dla psa"
-              className="w-full h-full object-cover"
+              src={gallery[activeImg]}
+              alt={`Psia Piłka – wariant ${COLOR_META[color].label}`}
+              className="w-full h-full object-contain p-6 sm:p-10"
               data-testid="hero-main-image"
             />
             <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
@@ -56,7 +61,7 @@ export const HeroProduct = ({ product }) => {
 
           {/* Thumbnails */}
           <div className="grid grid-cols-4 gap-3 mt-4">
-            {GALLERY.map((img, i) => (
+            {gallery.map((img, i) => (
               <button
                 key={i}
                 onClick={() => setActiveImg(i)}
@@ -65,7 +70,7 @@ export const HeroProduct = ({ product }) => {
                   activeImg === i ? "ring-2 ring-orange-600 ring-offset-2" : "hover:ring-2 hover:ring-stone-200"
                 }`}
               >
-                <img src={img} alt={`Podgląd ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={img} alt={`Podgląd ${i + 1}`} className="w-full h-full object-contain p-2" />
               </button>
             ))}
           </div>
@@ -118,6 +123,43 @@ export const HeroProduct = ({ product }) => {
               );
             })}
           </ul>
+
+          {/* Color variant selector */}
+          <div className="mt-8" data-testid="color-selector">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-stone-500">
+                Kolor
+              </span>
+              <span className="font-heading font-bold text-stone-900 text-sm">
+                {COLOR_META[color].label}
+              </span>
+            </div>
+            <div className="flex gap-3">
+              {Object.keys(COLOR_META).map((c) => {
+                const meta = COLOR_META[c];
+                const active = c === color;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => handleColor(c)}
+                    data-testid={`color-swatch-${c}`}
+                    aria-label={`Wybierz kolor ${meta.label}`}
+                    className={`group relative h-14 w-14 rounded-2xl transition-all ${
+                      active ? `ring-2 ${meta.ring} ring-offset-2 scale-105` : "ring-1 ring-stone-200 hover:ring-stone-400"
+                    }`}
+                    style={{ backgroundColor: meta.hex }}
+                  >
+                    {active && (
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        <Check className="h-6 w-6 text-white drop-shadow" strokeWidth={3} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <Marquee />
 
