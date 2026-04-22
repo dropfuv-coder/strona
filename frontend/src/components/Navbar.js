@@ -3,7 +3,7 @@ import { useCart } from "@/context/CartContext";
 import { LOGO_URL } from "@/lib/brand";
 
 export const Navbar = () => {
-  const { quantity, setOpen } = useCart();
+  const { totalQuantity, setOpen } = useCart();
   return (
     <header
       className="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-stone-100"
@@ -39,12 +39,12 @@ export const Navbar = () => {
             className="relative group h-11 w-11 rounded-2xl bg-stone-50 hover:bg-orange-50 border border-stone-100 flex items-center justify-center transition-colors"
           >
             <ShoppingBag className="h-5 w-5 text-stone-700 group-hover:text-orange-600 transition-colors" />
-            {quantity > 0 && (
+            {totalQuantity > 0 && (
               <span
                 data-testid="navbar-cart-count"
                 className="absolute -top-1 -right-1 h-5 min-w-5 px-1 rounded-full bg-orange-500 text-white text-xs font-bold flex items-center justify-center shadow-md shadow-orange-500/30"
               >
-                {quantity}
+                {totalQuantity}
               </span>
             )}
           </button>

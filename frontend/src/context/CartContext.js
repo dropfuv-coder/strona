@@ -2,26 +2,47 @@ import { createContext, useContext, useState, useCallback } from "react";
 
 const CartContext = createContext(null);
 
+const EMPTY = { orange: 0, blue: 0 };
+
 export const CartProvider = ({ children }) => {
-  const [quantity, setQuantity] = useState(0);
+  const [items, setItems] = useState(EMPTY);
   const [open, setOpen] = useState(false);
-  const [color, setColor] = useState("orange"); // "orange" | "blue"
+  const [color, setColor] = useState("orange"); // currently selected variant in UI
 
   const addToCart = useCallback((qty = 1, selectedColor) => {
-    setQuantity((q) => q + qty);
+    const c = selectedColor || color;
+    setItems((prev) => ({ ...prev, [c]: (prev[c] || 0) + qty }));
     if (selectedColor) setColor(selectedColor);
     setOpen(true);
+  }, [color]);
+
+  const updateItem = useCallback((c, qty) => {
+    setItems((prev) => ({ ...prev, [c]: Math.max(0, qty) }));
   }, []);
 
-  const removeItem = useCallback(() => setQuantity(0), []);
-
-  const updateQuantity = useCallback((qty) => {
-    setQuantity(Math.max(0, qty));
+  const removeItem = useCallback((c) => {
+    if (!c) {
+      setItems(EMPTY);
+      return;
+    }
+    setItems((prev) => ({ ...prev, [c]: 0 }));
   }, []);
+
+  const totalQuantity = (items.orange || 0) + (items.blue || 0);
 
   return (
     <CartContext.Provider
-      value={{ quantity, open, setOpen, addToCart, removeItem, updateQuantity, color, setColor }}
+      value={{
+        items,
+        totalQuantity,
+        open,
+        setOpen,
+        addToCart,
+        updateItem,
+        removeItem,
+        color,
+        setColor,
+      }}
     >
       {children}
     </CartContext.Provider>

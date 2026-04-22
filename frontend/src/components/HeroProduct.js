@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star, Minus, Plus, ShoppingBag, Zap, Truck, Cable, BatteryFull, Target, Check } from "lucide-react";
+import { Star, Minus, Plus, ShoppingBag, Check, Truck, BatteryFull, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
@@ -7,8 +7,6 @@ import Marquee from "@/components/Marquee";
 import { VARIANT_IMAGES, COLOR_META } from "@/lib/variants";
 
 const GALLERY = null; // replaced by VARIANT_IMAGES per color
-
-const BENEFIT_ICONS = [Zap, Target, BatteryFull, Cable];
 
 const formatPLN = (n) => new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " zł";
 
@@ -107,17 +105,14 @@ export const HeroProduct = ({ product }) => {
 
           {/* Benefits list */}
           <ul className="mt-8 space-y-3">
-            {product.benefits.map((b, i) => {
-              const Icon = BENEFIT_ICONS[i] || Check;
-              return (
-                <li key={i} className="flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
-                    <Icon className="h-5 w-5" strokeWidth={2.5} />
-                  </span>
-                  <span className="text-stone-700 font-medium">{b}</span>
-                </li>
-              );
-            })}
+            {product.benefits.map((b, i) => (
+              <li key={i} className="flex items-center gap-3">
+                <span className="h-9 w-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                  <Check className="h-5 w-5" strokeWidth={3} />
+                </span>
+                <span className="text-stone-700 font-medium">{b}</span>
+              </li>
+            ))}
           </ul>
 
           {/* Color variant selector */}

@@ -73,6 +73,7 @@ class ReviewCreate(BaseModel):
 class CheckoutRequest(BaseModel):
     quantity: int = 1
     color: Optional[str] = "orange"
+    items: Optional[Dict[str, int]] = None  # e.g. {"orange": 2, "blue": 1}
     origin_url: str
 
 
@@ -147,7 +148,16 @@ async def create_review(data: ReviewCreate):
 
 @api_router.post("/checkout/session")
 async def create_checkout_session(payload: CheckoutRequest, request: Request):
-    if payload.quantity < 1 or payload.quantity > 50:
+    # Normalise cart items: prefer explicit items dict, fall back to (quantity,color)
+    if payload.items and sum(payload.items.values()) > 0:
+        raw_items = {k.lower(): int(v) for k, v in payload.items.items() if int(v) > 0}
+    else:
+        raw_items = {(payload.color or "orange").lower(): int(payload.quantity)}
+
+    # Validate colors + clamp quantities
+    cart = {c: raw_items.get(c, 0) for c in ("orange", "blue") if raw_items.get(c, 0) > 0}
+    total_qty = sum(cart.values())
+    if total_qty < 1 or total_qty > 50:
         raise HTTPException(status_code=400, detail="Nieprawidłowa ilość")
 
     # Build URLs from origin provided by frontend
@@ -155,27 +165,26 @@ async def create_checkout_session(payload: CheckoutRequest, request: Request):
     success_url = f"{origin}/success?session_id={{CHECKOUT_SESSION_ID}}"
     cancel_url = f"{origin}/"
 
-    # Total amount computed on backend (anti-manipulation)
-    total_amount = round(PRODUCT_PRICE_PLN * payload.quantity, 2)
+    total_amount = round(PRODUCT_PRICE_PLN * total_qty, 2)
 
     host_url = str(request.base_url)
     webhook_url = f"{host_url}api/webhook/stripe"
     stripe_checkout = StripeCheckout(api_key=STRIPE_API_KEY, webhook_url=webhook_url)
 
-    color = (payload.color or "orange").lower()
-    if color not in ("orange", "blue"):
-        color = "orange"
+    # Flatten cart for Stripe metadata (values must be strings)
+    metadata = {
+        "product": "psia-pilka",
+        "qty_total": str(total_qty),
+        "qty_orange": str(cart.get("orange", 0)),
+        "qty_blue": str(cart.get("blue", 0)),
+    }
 
     checkout_request = CheckoutSessionRequest(
         amount=total_amount,
         currency="pln",
         success_url=success_url,
         cancel_url=cancel_url,
-        metadata={
-            "product": "psia-pilka",
-            "quantity": str(payload.quantity),
-            "color": color,
-        },
+        metadata=metadata,
     )
     session: CheckoutSessionResponse = await stripe_checkout.create_checkout_session(checkout_request)
 
@@ -183,8 +192,8 @@ async def create_checkout_session(payload: CheckoutRequest, request: Request):
         session_id=session.session_id,
         amount=total_amount,
         currency="pln",
-        quantity=payload.quantity,
-        metadata={"product": "psia-pilka", "quantity": str(payload.quantity), "color": color},
+        quantity=total_qty,
+        metadata=metadata,
         payment_status="pending",
         status="initiated",
     )

@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import HeroProduct from "@/components/HeroProduct";
 import WhyBuySection from "@/components/WhyBuySection";
 import ReviewsSection from "@/components/ReviewsSection";
-import GallerySection from "@/components/GallerySection";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
@@ -49,7 +48,6 @@ export default function Home() {
         <PromoMarquee />
         <WhyBuySection />
         <ComparisonTable />
-        <GallerySection />
         <ReviewsSection />
         <FAQSection />
         <FinalCTA product={product} />

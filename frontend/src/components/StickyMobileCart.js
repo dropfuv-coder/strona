@@ -25,8 +25,7 @@ export const StickyMobileCart = ({ product }) => {
     setLoading(true);
     try {
       const { data } = await apiClient.post("/checkout/session", {
-        quantity: 1,
-        color,
+        items: { [color]: 1 },
         origin_url: window.location.origin,
       });
       if (data.url) {
