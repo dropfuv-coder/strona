@@ -64,21 +64,27 @@ export const CartDrawer = ({ product }) => {
             </div>
           ) : (
             <div className="space-y-4" data-testid="cart-items">
-              <div className="flex gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100">
-                <img
-                  src={VARIANT_IMAGES[color]?.[0] || VARIANT_IMAGES.orange[0]}
-                  alt="Psia Piłka"
-                  className="h-20 w-20 rounded-xl object-contain bg-white p-1"
-                />
+              <div className={`flex gap-4 p-4 rounded-2xl border-2 ${color === "blue" ? "bg-blue-50/40 border-blue-200" : "bg-orange-50/60 border-orange-200"}`}>
+                <div className="relative shrink-0">
+                  <img
+                    src={VARIANT_IMAGES[color]?.[0] || VARIANT_IMAGES.orange[0]}
+                    alt="Psia Piłka"
+                    className="h-24 w-24 rounded-xl object-contain bg-white p-1 ring-1 ring-stone-100"
+                  />
+                  <span
+                    className="absolute -bottom-1.5 -right-1.5 h-7 w-7 rounded-full ring-2 ring-white shadow-sm"
+                    style={{ backgroundColor: COLOR_META[color]?.hex || "#F97316" }}
+                    title={COLOR_META[color]?.label}
+                  />
+                </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-heading font-extrabold text-stone-900">{product?.name || "Psia Piłka"}</div>
-                  <div className="text-sm text-stone-500 mt-0.5 flex items-center gap-1.5">
-                    Kolor:
+                  <div className="font-heading font-extrabold text-stone-900 leading-tight">{product?.name || "Elektryczna piłka dla psa"}</div>
+                  <div className="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white ring-1 ring-stone-100">
                     <span
-                      className="inline-block h-3 w-3 rounded-full ring-1 ring-stone-200"
+                      className="inline-block h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: COLOR_META[color]?.hex || "#F97316" }}
                     />
-                    <span className="font-semibold text-stone-700">{COLOR_META[color]?.label || "Pomarańczowy"}</span>
+                    <span className="text-xs font-bold text-stone-700">{COLOR_META[color]?.label || "Pomarańczowy"}</span>
                   </div>
                   <div className="flex items-center justify-between mt-2">
                     <div className="flex items-center gap-2 bg-white rounded-xl border border-stone-100 px-2 py-1">

@@ -1,13 +1,11 @@
 const ITEMS = [
-  "-20% TYLKO DZIŚ",
-  "DARMOWA DOSTAWA",
+  "DO KOŃCA MIESIĄCA -20%",
   "KUP ZANIM SIĘ SKOŃCZY",
-  "VIRAL NA TIKTOKU",
   "BESTSELLER 2026",
 ];
 
 export const PromoMarquee = () => {
-  const loop = [...ITEMS, ...ITEMS, ...ITEMS];
+  const loop = [...ITEMS, ...ITEMS, ...ITEMS, ...ITEMS];
   return (
     <div
       data-testid="promo-marquee"

@@ -41,7 +41,7 @@ api_router = APIRouter(prefix="/api")
 
 class Product(BaseModel):
     id: str = "psia-pilka-main"
-    name: str = "Psia Piłka"
+    name: str = "Elektryczna piłka dla psa"
     price: float = 49.99
     old_price: float = 62.49
     currency: str = "pln"
@@ -51,7 +51,7 @@ class Product(BaseModel):
         "Automatycznie się porusza",
         "Idealna dla aktywnych psów",
         "Bezpieczna i trwała",
-        "Ładowanie USB 🔌",
+        "Ładowanie USB",
     ]
 
 
@@ -60,6 +60,7 @@ class Review(BaseModel):
     name: str
     comment: str
     rating: int = 5
+    avatar: Optional[str] = None
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
@@ -93,17 +94,22 @@ PRODUCT_NAME = "Psia Piłka"
 
 
 SEED_REVIEWS = [
-    {"name": "Anna K.", "comment": "Mój Bruno jest zachwycony! Bawi się piłką całymi godzinami, a ja mogę w końcu odpocząć.", "rating": 5},
-    {"name": "Marek W.", "comment": "Świetna jakość wykonania. Piłka jest naprawdę wytrzymała, nawet mój owczarek nie dał rady jej zniszczyć.", "rating": 5},
-    {"name": "Julia P.", "comment": "Ładowanie USB to strzał w dziesiątkę. Bateria trzyma długo, a zabawa jest przednia!", "rating": 5},
-    {"name": "Tomasz N.", "comment": "Idealne dla naszego labradora. Wreszcie znalazł coś, co zajmuje go na dłużej niż 5 minut.", "rating": 5},
-    {"name": "Kasia M.", "comment": "Polecam każdemu właścicielowi aktywnego psa. Koniec z nudą w domu!", "rating": 5},
-    {"name": "Piotr Z.", "comment": "Super produkt, szybka dostawa. Pies pokochał od pierwszego kontaktu.", "rating": 5},
+    {"name": "Anna Kowalska", "comment": "Mój Bruno jest zachwycony! Bawi się piłką całymi godzinami, a ja mogę w końcu odpocząć.", "rating": 5, "avatar": "https://randomuser.me/api/portraits/women/44.jpg"},
+    {"name": "Marek Wiśniewski", "comment": "Świetna jakość wykonania. Piłka jest naprawdę wytrzymała, nawet mój owczarek nie dał rady jej zniszczyć.", "rating": 5, "avatar": "https://randomuser.me/api/portraits/men/32.jpg"},
+    {"name": "Julia Pawlak", "comment": "Ładowanie USB to strzał w dziesiątkę. Bateria trzyma długo, a zabawa jest przednia!", "rating": 5, "avatar": "https://randomuser.me/api/portraits/women/65.jpg"},
+    {"name": "Tomasz Nowacki", "comment": "Idealne dla naszego labradora. Wreszcie znalazł coś, co zajmuje go na dłużej niż 5 minut.", "rating": 5, "avatar": "https://randomuser.me/api/portraits/men/77.jpg"},
+    {"name": "Katarzyna Mazur", "comment": "Polecam każdemu właścicielowi aktywnego psa. Koniec z nudą w domu!", "rating": 5, "avatar": "https://randomuser.me/api/portraits/women/22.jpg"},
+    {"name": "Piotr Zieliński", "comment": "Super produkt, szybka dostawa. Pies pokochał od pierwszego kontaktu.", "rating": 5, "avatar": "https://randomuser.me/api/portraits/men/45.jpg"},
+    {"name": "Magdalena Lewandowska", "comment": "Moja suczka była w szoku pierwszego dnia, a drugiego dnia już biegała za piłką po całym mieszkaniu. Cudo!", "rating": 5, "avatar": "https://randomuser.me/api/portraits/women/88.jpg"},
+    {"name": "Krzysztof Szymański", "comment": "Kupiłem dla mojego beagla i jest zachwycony. Warto każdej wydanej złotówki.", "rating": 5, "avatar": "https://randomuser.me/api/portraits/men/55.jpg"},
+    {"name": "Aleksandra Dąbrowska", "comment": "Bardzo cicha w działaniu, co jest ogromnym plusem. Nie budzi domowników, a pies zajęty godzinami.", "rating": 5, "avatar": "https://randomuser.me/api/portraits/women/33.jpg"},
 ]
 
 
 @app.on_event("startup")
 async def seed_reviews():
+    # Purge any TEST_ reviews from previous testing runs + re-seed with fresh data if empty
+    await db.reviews.delete_many({"name": {"$regex": "^TEST", "$options": "i"}})
     count = await db.reviews.count_documents({})
     if count == 0:
         for r in SEED_REVIEWS:

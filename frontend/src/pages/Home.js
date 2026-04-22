@@ -9,7 +9,6 @@ import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import PromoMarquee from "@/components/PromoMarquee";
-import PackageContents from "@/components/PackageContents";
 import ComparisonTable from "@/components/ComparisonTable";
 import FAQSection from "@/components/FAQSection";
 import StickyMobileCart from "@/components/StickyMobileCart";
@@ -17,7 +16,7 @@ import { apiClient } from "@/lib/api";
 
 const DEFAULT_PRODUCT = {
   id: "psia-pilka-main",
-  name: "Psia Piłka",
+  name: "Elektryczna piłka dla psa",
   price: 49.99,
   old_price: 62.49,
   currency: "pln",
@@ -27,7 +26,7 @@ const DEFAULT_PRODUCT = {
     "Automatycznie się porusza",
     "Idealna dla aktywnych psów",
     "Bezpieczna i trwała",
-    "Ładowanie USB 🔌",
+    "Ładowanie USB",
   ],
 };
 
@@ -49,7 +48,6 @@ export default function Home() {
         <HeroProduct product={product} />
         <PromoMarquee />
         <WhyBuySection />
-        <PackageContents />
         <ComparisonTable />
         <GallerySection />
         <ReviewsSection />

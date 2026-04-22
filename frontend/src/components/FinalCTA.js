@@ -37,7 +37,7 @@ export const FinalCTA = ({ product }) => {
           <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-orange-500/30" />
           <div className="relative">
             <span className="text-xs font-extrabold tracking-[0.3em] uppercase text-orange-200">
-              Tylko dziś -20%
+              -20% do końca miesiąca
             </span>
             <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-white mt-4 max-w-3xl mx-auto leading-tight">
               Spraw swojemu psu radość już dziś

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Star, Minus, Plus, ShoppingBag, Zap, Truck, BatteryFull, Target, Check } from "lucide-react";
+import { Star, Minus, Plus, ShoppingBag, Zap, Truck, Cable, BatteryFull, Target, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
@@ -8,7 +8,7 @@ import { VARIANT_IMAGES, COLOR_META } from "@/lib/variants";
 
 const GALLERY = null; // replaced by VARIANT_IMAGES per color
 
-const BENEFIT_ICONS = [Zap, Target, BatteryFull, Truck];
+const BENEFIT_ICONS = [Zap, Target, BatteryFull, Cable];
 
 const formatPLN = (n) => new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " zł";
 
